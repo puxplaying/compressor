@@ -8,7 +8,7 @@ url="https://github.com/puxplaying/compressor"
 license=('GPL-3.0-or-later')
 depends=('gnome-shell' 'pipewire' 'wireplumber' 'python3' 'swh-plugins')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
-sha256sums=('2d2fb8078de7a1f8a601f61617486b9b64f11e1cc8ad03de3a5edb5cc5e16492')
+sha256sums=('2338a873a607c617a1ba15d009ae9546bc8977c7f06178578f4e00894333ad94')
 
 package() {
   local _ext="$pkgdir/usr/share/gnome-shell/extensions/compressor@geggo"
