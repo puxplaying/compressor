@@ -1,0 +1,9 @@
+{
+  "uuid": "compressor@geggo",
+  "name": "Compressor",
+  "description": "Switch the SC4 compressor from the top bar. Clicking the icon opens a menu with an on/off switch.",
+  "shell-version": ["51"],
+  "session-modes": ["user"],
+  "gettext-domain": "compressor@geggo",
+  "url": "https://github.com/puxplaying/compressor"
+}

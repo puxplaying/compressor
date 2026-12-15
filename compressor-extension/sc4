@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""sc4 - switch the PipeWire SC4 compressor filter on/off and show its state.
+
+Default is OFF: the filter-chain config sets filter.smart.disabled = true in
+~/.config/pipewire/pipewire.conf.d/50-sc4-compressor.conf.
+on/off is written into WirePlumber's "filters" metadata (key
+filter.smart.disabled on the sink node id). filter-utils.lua reads that
+metadata BEFORE the node property, and WirePlumber unlinks/relinks all filters
+on every change. The metadata is per session: after a restart the compressor
+is off again.
+
+usage: sc4 [status|on|off|toggle]
+"""
+import json
+import re
+import subprocess
+import sys
+
+NODE_NAME = "compressor-stereo"
+KEY = "filter.smart.disabled"
+
+
+def run(cmd):
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    return p.returncode, p.stdout, p.stderr
+
+
+def dump_items():
+    rc, out, err = run(["pw-dump"])
+    if rc != 0 or not out.strip():
+        die("PipeWire antwortet nicht (pw-dump fehlgeschlagen). Laeuft pipewire in dieser Sitzung?\n"
+            + (err or "").strip())
+    try:
+        return json.loads(out)
+    except json.JSONDecodeError as e:
+        die("pw-dump Ausgabe ist kein JSON: %s" % e)
+
+
+def find_sink(items):
+    for it in items:
+        props = (it.get("info") or {}).get("props") or {}
+        if props.get("node.name") == NODE_NAME and props.get("media.class") == "Audio/Sink":
+            return it["id"], props
+    die("Knoten '%s' fehlt im PipeWire-Graph. Laedt pipewire die Datei "
+        "~/.config/pipewire/pipewire.conf.d/50-sc4-compressor.conf?" % NODE_NAME)
+
+
+def metadata_value(nid):
+    """Return the runtime override value ('true'/'false') or None if unset."""
+    rc, out, err = run(["pw-metadata", "-n", "filters", str(nid)])
+    if rc != 0:
+        die("pw-metadata fehlgeschlagen: %s" % (err or "").strip())
+    for line in out.splitlines():
+        m = re.search(r"key:'([^']*)'\s+value:'([^']*)'", line)
+        if m and m.group(1) == KEY:
+            return m.group(2)
+    return None
+
+
+def set_metadata(nid, disabled):
+    rc, out, err = run(["pw-metadata", "-n", "filters", str(nid), KEY,
+                        "true" if disabled else "false", "Spa:String:JSON"])
+    if rc != 0:
+        die("pw-metadata setzen fehlgeschlagen: %s" % (err or "").strip())
+
+
+def audio_devices(items):
+    n = 0
+    for it in items:
+        props = (it.get("info") or {}).get("props") or {}
+        if props.get("media.class") == "Audio/Sink" and props.get("device.api") == "alsa":
+            n += 1
+    return n
+
+
+def compressor_links():
+    rc, out, err = run(["pw-link", "-l"])
+    if rc != 0:
+        return []
+    return [line for line in out.splitlines() if NODE_NAME in line]
+
+
+def pulseaudio_owns_audio():
+    rc, out, err = run(["pactl", "info"])
+    if rc != 0:
+        return False
+    return "Name of the server: pulseaudio" in out or "Name des Servers: pulseaudio" in out
+
+
+def effective(nid, props):
+    """Return (state, reason). state: True=on, False=off, None=unknown."""
+    override = metadata_value(nid)
+    if override is not None:
+        return (override != "true", "Metadata-OVERRIDE (%s=%s)" % (KEY, override))
+    prop = props.get(KEY)
+    if prop is None:
+        return (None, "keine Eigenschaft %s am Knoten" % KEY)
+    disabled = str(prop).lower() in ("true", "1")
+    return (not disabled, "Config-Standard (%s=%s)" % (KEY, prop))
+
+
+def status(items, nid, props):
+    state, reason = effective(nid, props)
+    print("Knoten %s: id %s" % (NODE_NAME, nid))
+    print("Kompressor: %s   [%s]" % (
+        "AN" if state else ("AUS" if state is False else "unklar"), reason))
+    if props.get("filter.smart") is None:
+        print("Hinweis: Der laufende Knoten hat kein filter.smart. Die neue Config ist noch")
+        print("           nicht geladen (erst PipeWire-Stack + Neustart, dann aender ich das).")
+    devs = audio_devices(items)
+    print("PipeWire ALSA-Ausgabegeraete: %d" % devs)
+    if devs == 0:
+        print("  PipeWire hat gerade keine Audiogeraete -> Umschalten ist hoerbar wirkungslos.")
+        if pulseaudio_owns_audio():
+            print("  PulseAudio haelt die Soundkarte (aktiver Stack).")
+    links = compressor_links()
+    print("Verbindungen ueber den Kompressor: %d" % len(links))
+    for line in links[:8]:
+        print("  " + line)
+
+
+def die(msg):
+    print(msg)
+    sys.exit(1)
+
+
+def main():
+    action = sys.argv[1] if len(sys.argv) > 1 else "status"
+    if action not in ("status", "on", "off", "toggle"):
+        print(__doc__.strip().splitlines()[-1])
+        sys.exit(1)
+    items = dump_items()
+    nid, props = find_sink(items)
+    if action == "status":
+        status(items, nid, props)
+        return
+    state, _ = effective(nid, props)
+    want_on = {"on": True, "off": False}[action] if action != "toggle" else not state
+    if action == "toggle" and state is None:
+        want_on = True
+    set_metadata(nid, not want_on)
+    print("Kompressor %s (id %s, %s=%s geschrieben)" % (
+        "AN" if want_on else "AUS", nid, KEY, "false" if want_on else "true"))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,82 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 23:11+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=CHARSET\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: extension.js:29
+msgid "sc4 failed"
+msgstr ""
+
+#: extension.js:65
+#, javascript-format
+msgid "PipeWire config missing: ~/.config/pipewire/pipewire.conf.d/%s"
+msgstr ""
+
+#: extension.js:71
+msgid "LADSPA plugin sc4_1882 missing, the swh-plugins package is needed"
+msgstr ""
+
+#: extension.js:75
+msgid "libpipewire-module-filter-chain missing, the pipewire package is needed"
+msgstr ""
+
+#: extension.js:89
+#, javascript-format
+msgid "Bundled template pipewire/%s is missing"
+msgstr ""
+
+#: extension.js:96
+#, javascript-format
+msgid "Config could not be written: %s"
+msgstr ""
+
+#: extension.js:98
+msgid "Config written, it takes effect after PipeWire restarts."
+msgstr ""
+
+#: extension.js:104 extension.js:120
+msgid "Compressor"
+msgstr ""
+
+#: extension.js:129
+msgid "Reading compressor state..."
+msgstr ""
+
+#: extension.js:190
+msgid "Requirements: all present"
+msgstr ""
+
+#: extension.js:196
+msgid "sc4 reported no compressor state"
+msgstr ""
+
+#: extension.js:210
+#, javascript-format
+msgid "Node %s, filter links: %s"
+msgstr ""
+
+#: extension.js:211
+msgid "Compressor on"
+msgstr ""
+
+#: extension.js:211
+msgid "Compressor off"
+msgstr ""
+
+#: extension.js:226
+msgid "Compressor: error"
+msgstr ""

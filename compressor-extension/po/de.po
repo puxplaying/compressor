@@ -1,0 +1,77 @@
+# German translation for the compressor GNOME Shell extension.
+# Copyright (C) 2026 geggo
+# This file is distributed under the same license as the compressor extension.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: compressor@geggo\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-28 23:10+0100\n"
+"PO-Revision-Date: 2026-11-28 23:10+0100\n"
+"Last-Translator: geggo\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: extension.js
+msgid "Compressor"
+msgstr "Kompressor"
+
+#: extension.js
+msgid "Reading compressor state..."
+msgstr "Kompressor-Status wird gelesen..."
+
+#: extension.js
+msgid "Requirements: all present"
+msgstr "Voraussetzungen: alles vorhanden"
+
+#: extension.js
+msgid "Node %s, filter links: %s"
+msgstr "Knoten %s, Filter-Verbindungen: %s"
+
+#: extension.js
+msgid "Compressor on"
+msgstr "Kompressor an"
+
+#: extension.js
+msgid "Compressor off"
+msgstr "Kompressor aus"
+
+#: extension.js
+msgid "Compressor: error"
+msgstr "Kompressor: Fehler"
+
+#: extension.js
+msgid "sc4 reported no compressor state"
+msgstr "sc4 meldet keinen Kompressor-Zustand"
+
+#: extension.js
+msgid "sc4 failed"
+msgstr "sc4 lief fehlerhaft"
+
+#: extension.js
+msgid "PipeWire config missing: ~/.config/pipewire/pipewire.conf.d/%s"
+msgstr "PipeWire-Config fehlt: ~/.config/pipewire/pipewire.conf.d/%s"
+
+#: extension.js
+msgid "LADSPA plugin sc4_1882 missing, the swh-plugins package is needed"
+msgstr "LADSPA-Plugin sc4_1882 fehlt, das Paket swh-plugins ist nötig"
+
+#: extension.js
+msgid "libpipewire-module-filter-chain missing, the pipewire package is needed"
+msgstr "libpipewire-module-filter-chain fehlt, das Paket pipewire ist nötig"
+
+#: extension.js
+msgid "Bundled template pipewire/%s is missing"
+msgstr "Vorlage pipewire/%s fehlt im Plugin-Ordner"
+
+#: extension.js
+msgid "Config could not be written: %s"
+msgstr "Config konnte nicht geschrieben werden: %s"
+
+#: extension.js
+msgid "Config written, it takes effect after PipeWire restarts."
+msgstr "Config geschrieben, sie wirkt erst nach einem PipeWire-Neustart."

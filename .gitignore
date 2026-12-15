@@ -1,0 +1,6 @@
+*.zip
+*.pkg.tar.zst
+*.src.tar.gz
+src/
+pkg/
+.*.*.swp
