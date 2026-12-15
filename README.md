@@ -8,6 +8,8 @@ with `!` = missing prerequisites. Clicking the icon opens a menu with an on/off
 switch. State is read and changed through the `sc4` helper script bundled in the
 extension directory, so no separate tooling is needed.
 
+![Panel state icons: on, off, error](docs/icons.svg)
+
 ## Requirements
 
 - GNOME Shell 51
