@@ -6,7 +6,7 @@ pkgdesc="GNOME Shell extension to switch the PipeWire SC4 compressor from the to
 arch=('any')
 url="https://github.com/puxplaying/compressor"
 license=('GPL-3.0-or-later')
-depends=('gnome-shell' 'pipewire' 'wireplumber' 'python3' 'swh-plugins')
+depends=('gnome-shell' 'pipewire' 'wireplumber' 'python3' 'swh-plugins' 'ladspa')
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/${pkgver}.tar.gz")
 sha256sums=('2338a873a607c617a1ba15d009ae9546bc8977c7f06178578f4e00894333ad94')
 
