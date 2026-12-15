@@ -5,8 +5,8 @@ compressor that runs as a PipeWire filter-chain (`compressor-stereo`).
 
 The panel icon shows the state: arrows inward = on, arrows outward = off, ring
 with `!` = missing prerequisites. Clicking the icon opens a menu with an on/off
-switch. The extension runs its bundled `sc4` script, so it works without
-`~/github/sc4`.
+switch. State is read and changed through the `sc4` helper script bundled in the
+extension directory, so no separate tooling is needed.
 
 ## Requirements
 
